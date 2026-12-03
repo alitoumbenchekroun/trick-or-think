@@ -50,22 +50,52 @@ Or double-click **`launch.bat`** on Windows.
 
 ```
 trick_or_think/
-├── main.py                  ← game entry point
-├── requirements.txt
-├── .env.example
+├── .env.example             ← optional environment variables
+├── .gitignore
+├── .kiro/                   ← project hooks, specs, and guidance
+│   ├── hooks/
+│   ├── specs/
+│   └── steering/
+├── LICENSE
+├── README.md
 ├── launch.bat               ← Windows one-click launcher
+├── main.py                  ← game entry point and state management
+├── requirements.txt
+├── save_data.json           ← saved player progress, cosmetics, and scores
+├── .vscode/
+│   └── settings.json
 ├── assets/
-│   ├── images/              ← (optional) custom sprites
-│   └── sounds/              ← (optional) .wav / .ogg files
-└── components/
-    ├── settings.py          ← all constants & colours
-    ├── renderer.py          ← all pygame drawing code
-    ├── player.py            ← avatar movement & score
-    ├── ghost_entity.py      ← ghost on-screen movement
-    ├── ghost_ai.py          ← AI brain (OpenAI / fallback)
-    ├── questions.py         ← full question bank
-    ├── question_screen.py   ← in-house quiz UI
-    └── ui_screens.py        ← menu, difficulty, win, game-over
+│   ├── images/
+│   │   ├── difficulty_bg.jpeg
+│   │   ├── file.png
+│   │   └── menu_bg.jpeg
+│   └── sounds/
+│       ├── Entering_house.mp3
+│       └── intro.mp3
+├── components/              ← game systems and UI
+│   ├── __init__.py
+│   ├── font_manager.py
+│   ├── ghost_ai.py
+│   ├── ghost_entity.py
+│   ├── modes.py
+│   ├── player.py
+│   ├── potions.py
+│   ├── progression.py
+│   ├── questions.py
+│   ├── question_screen.py
+│   ├── renderer.py
+│   ├── save_manager.py
+│   ├── settings.py
+│   ├── sound_manager.py
+│   ├── street_world.py
+│   ├── symbols.py
+│   ├── ui_extras.py
+│   ├── ui_screens.py
+│   ├── weather.py
+│   ├── world_renderer.py
+│   └── zombies.py
+└── tests/
+    └── test_adventure_progress.py
 ```
 
 ---
