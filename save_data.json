@@ -32,71 +32,139 @@
         1
       ],
       [
+        "function_graphs",
+        "Beginner",
+        0
+      ],
+      [
+        "linear_algebra",
+        "Beginner",
+        2
+      ],
+      [
         "math_calculus",
         "Beginner",
         1
+      ],
+      [
+        "math_functions",
+        "Beginner",
+        2
+      ],
+      [
+        "math_functions",
+        "Intermediate",
+        1
+      ],
+      [
+        "py_basics",
+        "Advanced",
+        0
       ]
     ],
-    "score": 38,
+    "score": 40,
     "topic_progress": {
+      "algorithms": {
+        "q_index": 0,
+        "questions_completed": 0,
+        "visited": false,
+        "wrong_answers": 0
+      },
       "basic_prob": {
-        "last_question_first_index": 1,
+        "last_question_first_index": 3,
         "last_question_indices": [
-          1,
+          3,
           0,
-          2
+          1
+        ],
+        "q_index": 1,
+        "question_position": 1,
+        "question_sequence": [
+          3,
+          0,
+          1
+        ],
+        "questions_completed": 1,
+        "session_difficulty": "Beginner",
+        "visited": true,
+        "wrong_answers": 1
+      },
+      "bit_ops": {
+        "q_index": 0,
+        "questions_completed": 0,
+        "visited": false,
+        "wrong_answers": 0
+      },
+      "bitmasks": {
+        "q_index": 0,
+        "questions_completed": 0,
+        "visited": false,
+        "wrong_answers": 0
+      },
+      "boolean": {
+        "last_question_first_index": 2,
+        "last_question_indices": [
+          2,
+          3,
+          1
         ],
         "q_index": 0,
-        "question_position": 2,
+        "question_position": 0,
         "question_sequence": [
-          1,
+          2,
+          3,
+          1
+        ],
+        "questions_completed": 0,
+        "session_difficulty": "Beginner",
+        "visited": false,
+        "wrong_answers": 2
+      },
+      "calculus_derivatives": {
+        "last_question_first_index": 0,
+        "last_question_indices": [
           0,
+          1,
           2
         ],
-        "questions_completed": 2,
+        "q_index": 1,
+        "question_position": 0,
+        "question_sequence": [
+          0,
+          1,
+          2
+        ],
+        "questions_completed": 0,
         "session_difficulty": "Intermediate",
         "visited": true,
         "wrong_answers": 1
       },
-      "calculus_derivatives": {
-        "last_question_first_index": 1,
-        "last_question_indices": [
-          1,
-          0,
-          2
-        ],
-        "q_index": 1,
-        "question_position": 1,
-        "question_sequence": [
-          1,
-          0,
-          2
-        ],
-        "questions_completed": 1,
-        "session_difficulty": "Beginner",
-        "visited": true,
-        "wrong_answers": 0
-      },
       "calculus_integrals": {
-        "last_question_first_index": 1,
+        "last_question_first_index": 2,
         "last_question_indices": [
+          2,
           1,
-          0,
-          2
+          0
         ],
         "q_index": 1,
-        "question_position": 1,
+        "question_position": 0,
         "question_sequence": [
+          2,
           1,
-          0,
-          2
+          0
         ],
-        "questions_completed": 1,
-        "session_difficulty": "Beginner",
+        "questions_completed": 0,
+        "session_difficulty": "Intermediate",
         "visited": true,
-        "wrong_answers": 0
+        "wrong_answers": 1
       },
       "combinations": {
+        "q_index": 0,
+        "questions_completed": 0,
+        "visited": false,
+        "wrong_answers": 0
+      },
+      "complexity": {
         "q_index": 0,
         "questions_completed": 0,
         "visited": false,
@@ -121,9 +189,66 @@
         "visited": false,
         "wrong_answers": 3
       },
+      "conversion": {
+        "last_question_first_index": 2,
+        "last_question_indices": [
+          2,
+          1,
+          3
+        ],
+        "q_index": 0,
+        "question_position": 0,
+        "question_sequence": [
+          2,
+          1,
+          3
+        ],
+        "questions_completed": 0,
+        "session_difficulty": "Beginner",
+        "visited": false,
+        "wrong_answers": 1
+      },
       "distributions": {
         "q_index": 0,
         "questions_completed": 0,
+        "visited": false,
+        "wrong_answers": 0
+      },
+      "divisibility": {
+        "last_question_first_index": 0,
+        "last_question_indices": [
+          0,
+          1,
+          2
+        ],
+        "q_index": 0,
+        "question_position": 0,
+        "question_sequence": [
+          0,
+          1,
+          2
+        ],
+        "questions_completed": 0,
+        "session_difficulty": "Intermediate",
+        "visited": false,
+        "wrong_answers": 0
+      },
+      "equations": {
+        "last_question_first_index": 0,
+        "last_question_indices": [
+          0,
+          2,
+          1
+        ],
+        "q_index": 0,
+        "question_position": 0,
+        "question_sequence": [
+          0,
+          2,
+          1
+        ],
+        "questions_completed": 0,
+        "session_difficulty": "Intermediate",
         "visited": false,
         "wrong_answers": 0
       },
@@ -133,30 +258,270 @@
         "visited": false,
         "wrong_answers": 0
       },
-      "math_calculus": {
-        "last_question_first_index": 1,
+      "fallacies": {
+        "q_index": 0,
+        "questions_completed": 0,
+        "visited": false,
+        "wrong_answers": 0
+      },
+      "floats": {
+        "q_index": 0,
+        "questions_completed": 0,
+        "visited": false,
+        "wrong_answers": 0
+      },
+      "function_composition": {
+        "last_question_first_index": 2,
         "last_question_indices": [
-          1,
           2,
+          0,
+          1
+        ],
+        "q_index": 0,
+        "question_position": 0,
+        "question_sequence": [
+          2,
+          0,
+          1
+        ],
+        "questions_completed": 0,
+        "session_difficulty": "Beginner",
+        "visited": false,
+        "wrong_answers": 0
+      },
+      "function_graphs": {
+        "last_question_first_index": 0,
+        "last_question_indices": [
+          0,
+          2,
+          1
+        ],
+        "q_index": 1,
+        "question_position": 1,
+        "question_sequence": [
+          0,
+          2,
+          1
+        ],
+        "questions_completed": 1,
+        "session_difficulty": "Beginner",
+        "visited": true,
+        "wrong_answers": 0
+      },
+      "gcd_lcm": {
+        "q_index": 0,
+        "questions_completed": 0,
+        "visited": false,
+        "wrong_answers": 0
+      },
+      "hex": {
+        "q_index": 0,
+        "questions_completed": 0,
+        "visited": false,
+        "wrong_answers": 0
+      },
+      "la_eigenvalues": {
+        "q_index": 0,
+        "questions_completed": 0,
+        "visited": false,
+        "wrong_answers": 0
+      },
+      "la_matrices": {
+        "q_index": 0,
+        "questions_completed": 0,
+        "visited": false,
+        "wrong_answers": 0
+      },
+      "la_systems": {
+        "q_index": 0,
+        "questions_completed": 0,
+        "visited": false,
+        "wrong_answers": 0
+      },
+      "la_vectors": {
+        "q_index": 0,
+        "questions_completed": 0,
+        "visited": false,
+        "wrong_answers": 0
+      },
+      "linear_algebra": {
+        "last_question_first_index": 2,
+        "last_question_indices": [
+          2,
+          1,
           0
         ],
         "q_index": 1,
         "question_position": 1,
         "question_sequence": [
-          1,
           2,
+          1,
           0
         ],
         "questions_completed": 1,
         "session_difficulty": "Beginner",
         "visited": true,
         "wrong_answers": 0
+      },
+      "math_calculus": {
+        "last_question_first_index": 0,
+        "last_question_indices": [
+          0,
+          1,
+          2
+        ],
+        "q_index": 1,
+        "question_position": 0,
+        "question_sequence": [
+          0,
+          1,
+          2
+        ],
+        "questions_completed": 0,
+        "session_difficulty": "Intermediate",
+        "visited": true,
+        "wrong_answers": 0
+      },
+      "math_functions": {
+        "last_question_first_index": 2,
+        "last_question_indices": [
+          2,
+          0,
+          1
+        ],
+        "q_index": 2,
+        "question_position": 1,
+        "question_sequence": [
+          2,
+          0,
+          1
+        ],
+        "questions_completed": 1,
+        "session_difficulty": "Beginner",
+        "visited": true,
+        "wrong_answers": 1
+      },
+      "matrices": {
+        "q_index": 0,
+        "questions_completed": 0,
+        "visited": false,
+        "wrong_answers": 0
+      },
+      "modular_arith": {
+        "q_index": 0,
+        "questions_completed": 0,
+        "visited": false,
+        "wrong_answers": 0
+      },
+      "polynomials": {
+        "q_index": 0,
+        "questions_completed": 0,
+        "visited": false,
+        "wrong_answers": 0
+      },
+      "primes": {
+        "q_index": 0,
+        "questions_completed": 0,
+        "visited": false,
+        "wrong_answers": 0
+      },
+      "proofs": {
+        "q_index": 0,
+        "questions_completed": 0,
+        "visited": false,
+        "wrong_answers": 0
+      },
+      "py_basics": {
+        "last_question_first_index": 0,
+        "last_question_indices": [
+          0,
+          1,
+          2
+        ],
+        "q_index": 1,
+        "question_position": 1,
+        "question_sequence": [
+          0,
+          1,
+          2
+        ],
+        "questions_completed": 1,
+        "session_difficulty": "Advanced",
+        "visited": true,
+        "wrong_answers": 1
+      },
+      "py_functions": {
+        "q_index": 0,
+        "questions_completed": 0,
+        "visited": false,
+        "wrong_answers": 0
+      },
+      "py_lists": {
+        "q_index": 0,
+        "questions_completed": 0,
+        "visited": false,
+        "wrong_answers": 0
+      },
+      "relations": {
+        "q_index": 0,
+        "questions_completed": 0,
+        "visited": false,
+        "wrong_answers": 0
+      },
+      "seq_arith": {
+        "q_index": 0,
+        "questions_completed": 0,
+        "visited": false,
+        "wrong_answers": 0
+      },
+      "seq_geom": {
+        "q_index": 0,
+        "questions_completed": 0,
+        "visited": false,
+        "wrong_answers": 0
+      },
+      "seq_recur": {
+        "q_index": 0,
+        "questions_completed": 0,
+        "visited": false,
+        "wrong_answers": 0
+      },
+      "seq_series": {
+        "q_index": 0,
+        "questions_completed": 0,
+        "visited": false,
+        "wrong_answers": 0
+      },
+      "sequences": {
+        "last_question_first_index": 0,
+        "last_question_indices": [
+          0,
+          3,
+          1
+        ],
+        "q_index": 0,
+        "question_position": 0,
+        "question_sequence": [
+          0,
+          3,
+          1
+        ],
+        "questions_completed": 0,
+        "session_difficulty": "Beginner",
+        "visited": false,
+        "wrong_answers": 1
+      },
+      "sets": {
+        "q_index": 0,
+        "questions_completed": 0,
+        "visited": false,
+        "wrong_answers": 0
       }
     }
   },
   "cosmetics": {
     "equipped": {
-      "cape": "default_cape",
+      "cape": "patchwork_dress",
       "hat": "wizard_hat",
       "trail": null
     },
@@ -210,5 +575,5 @@
       "score": 0
     }
   ],
-  "total_candies": 90
+  "total_candies": 118
 }

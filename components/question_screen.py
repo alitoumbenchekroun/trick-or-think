@@ -645,7 +645,9 @@ def _render_math_line(text: str, font: pygame.font.Font, color, accent_color=Non
 
 
 def _draw_wrapped_text_with_overlines(
-    surface, text: str, x: int, y: int, font: pygame.font.Font, color, max_width: int, line_gap: int = 4, accent_color=None
+    surface, text: str, x: int, y: int, font: pygame.font.Font, color,
+    max_width: int, line_gap: int = 4, accent_color=None, centered=False,
+    max_height=None,
 ):
     """Word-wraps text without splitting inside matrix blocks, supporting variable line heights."""
     lines = []
@@ -662,11 +664,48 @@ def _draw_wrapped_text_with_overlines(
                 cur = word
         lines.append(cur)
 
-    cur_y = y
-    for line in lines:
-        line_surf = _render_math_line(line, font, color, accent_color)
-        surface.blit(line_surf, (x, cur_y))
-        cur_y += max(font.get_linesize(), line_surf.get_height()) + line_gap
+    rendered = [
+        _render_math_line(line, font, color, accent_color)
+        for line in lines
+    ]
+    line_heights = [
+        max(font.get_linesize(), line_surf.get_height())
+        for line_surf in rendered
+    ]
+    total_height = sum(line_heights) + max(0, len(rendered) - 1) * line_gap
+    scale = min(
+        1.0,
+        max_width / max((line.get_width() for line in rendered), default=1),
+    )
+    if max_height is not None and total_height > max_height:
+        scale = min(scale, max_height / total_height)
+
+    if scale < 1:
+        rendered = [
+            pygame.transform.smoothscale(
+                line_surf,
+                (
+                    max(1, int(line_surf.get_width() * scale)),
+                    max(1, int(line_surf.get_height() * scale)),
+                ),
+            )
+            for line_surf in rendered
+        ]
+        line_heights = [max(1, int(height * scale)) for height in line_heights]
+        line_gap = max(0, int(line_gap * scale))
+        total_height = sum(line_heights) + max(0, len(rendered) - 1) * line_gap
+
+    cur_y = y + (
+        max(0, (max_height - total_height) // 2)
+        if max_height is not None else 0
+    )
+    for line_surf, line_height in zip(rendered, line_heights):
+        line_x = x + (
+            max(0, (max_width - line_surf.get_width()) // 2)
+            if centered else 0
+        )
+        surface.blit(line_surf, (line_x, cur_y))
+        cur_y += line_height + line_gap
 
 
 def _mix(c1, c2, t):
@@ -1128,9 +1167,13 @@ class QuestionScreen:
         pygame.draw.rect(plate, (0, 0, 0, 112), (0, 0, pw - 64, plate_h), border_radius=10)
         pygame.draw.rect(plate, (*accent, 60), (0, 0, pw - 64, plate_h), 1, border_radius=10)
         surface.blit(plate, (px + 32, plate_y))
+        is_probability = self.q_type == "prob_grid"
         _draw_wrapped_text_with_overlines(
             surface, _format_math_notation(self.question["text"]),
-            px + 48, plate_y + 10, self.font_body, WHITE, pw - 96, accent_color=accent,
+            px + 48, plate_y + (6 if is_probability else 10),
+            self.font_body, WHITE, pw - 96, accent_color=accent,
+            centered=is_probability,
+            max_height=plate_h - 12 if is_probability else None,
         )
 
         # Render Active Interactive Widget
