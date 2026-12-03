@@ -1808,7 +1808,7 @@ class WinScreen:
         self.score    = score
         self.levels_cleared = levels_cleared
         cx            = SCREEN_W // 2
-        self.btn_menu = Button("Main Menu", cx, 420, 280, 60,
+        self.btn_menu = Button("Main Menu", cx, 476, 280, 60,
                                color=(66, 36, 98), hover_color=(96, 52, 138),
                                border_color=(252, 224, 88),
                                font=font_md, icon_type="pumpkin")
@@ -1826,7 +1826,7 @@ class WinScreen:
                 random.choice(colors),
                 random.random() * math.tau,
             ]
-            for _ in range(48)
+            for _ in range(72)
         ]
 
     def handle_event(self, event):
@@ -1848,15 +1848,119 @@ class WinScreen:
                                  border_radius=2)
             else:
                 pygame.draw.circle(surface, piece[4], (x, y), max(2, size // 2))
+
         cx = SCREEN_W // 2
-        draw_text(surface, "YOU WIN!",
-                  cx, 160, self.font_lg, YELLOW, center=True)
-        draw_text(surface, f"Score:  {self.score}",
-                  cx, 245, self.font_lg, ORANGE, center=True)
-        draw_text(surface,
-                  f"All {self.levels_cleared} haunted houses cleared!",
-                  cx, 305, self.font_md, WHITE, center=True)
-        draw_text(surface,
-                  "Specto is handing over the candy stash!",
-                  cx, 350, self.font_sm, GHOST_WHITE, center=True)
+        panel = pygame.Rect(128, 48, 768, 374)
+        pulse = (math.sin(self._frame * 0.045) + 1) / 2
+        glow = pygame.Surface((panel.width + 28, panel.height + 28), pygame.SRCALPHA)
+        for inset, alpha in ((14, 10 + int(pulse * 10)), (8, 15 + int(pulse * 12))):
+            pygame.draw.rect(
+                glow, (255, 202, 91, alpha),
+                (14 - inset, 14 - inset, panel.width + inset * 2, panel.height + inset * 2),
+                3, border_radius=26,
+            )
+        surface.blit(glow, (panel.x - 14, panel.y - 14))
+
+        panel_surface = pygame.Surface(panel.size, pygame.SRCALPHA)
+        pygame.draw.rect(panel_surface, (17, 16, 39, 236), panel_surface.get_rect(), border_radius=22)
+        pygame.draw.rect(panel_surface, (111, 73, 123, 245), panel_surface.get_rect(), 2, border_radius=22)
+        pygame.draw.rect(
+            panel_surface, (245, 196, 89, 205),
+            panel_surface.get_rect().inflate(-10, -10), 1, border_radius=18,
+        )
+        surface.blit(panel_surface, panel.topleft)
+
+        badge = pygame.Rect(cx - 118, 65, 236, 27)
+        pygame.draw.rect(surface, (74, 47, 94), badge, border_radius=13)
+        pygame.draw.rect(surface, (246, 196, 88), badge, 1, border_radius=13)
+        draw_text(surface, "ADVENTURE COMPLETE", badge.centerx, badge.centery,
+                  self.font_sm, (255, 225, 148), center=True)
+
+        title_y = 126
+        draw_text(surface, "YOU WIN!", cx + 3, title_y + 4, self.font_lg,
+                  (86, 47, 68), center=True)
+        draw_text(surface, "YOU WIN!", cx, title_y, self.font_lg,
+                  (255, 220, 105), center=True)
+        draw_text(surface, "THE CURSE IS BROKEN", cx, 169, self.font_sm,
+                  GHOST_WHITE, center=True)
+        pygame.draw.line(surface, (119, 88, 125), (222, 194), (802, 194), 1)
+
+        medal_x, medal_y = 322, 294
+        medal_glow = pygame.Surface((190, 190), pygame.SRCALPHA)
+        pygame.draw.circle(
+            medal_glow, (255, 198, 76, 22 + int(pulse * 24)),
+            (95, 95), 82, 9,
+        )
+        surface.blit(medal_glow, (medal_x - 95, medal_y - 95))
+        pygame.draw.circle(surface, (38, 29, 66), (medal_x, medal_y), 70)
+        pygame.draw.circle(surface, (255, 211, 104), (medal_x, medal_y), 70, 3)
+        pygame.draw.circle(surface, (133, 87, 130), (medal_x, medal_y), 61, 2)
+
+        for side in (-1, 1):
+            leaf_color = (116, 196, 139)
+            for index in range(4):
+                leaf_y = medal_y + 31 - index * 13
+                leaf_x = medal_x + side * (43 - index * 4)
+                leaf = pygame.Rect(leaf_x - 4, leaf_y - 7, 9, 15)
+                pygame.draw.ellipse(surface, leaf_color, leaf)
+
+        gold = (255, 210, 102)
+        pygame.draw.polygon(surface, gold, [
+            (medal_x - 31, medal_y - 29), (medal_x - 49, medal_y - 35),
+            (medal_x - 48, medal_y - 9), (medal_x - 29, medal_y - 1),
+        ])
+        pygame.draw.polygon(surface, gold, [
+            (medal_x + 31, medal_y - 29), (medal_x + 49, medal_y - 35),
+            (medal_x + 48, medal_y - 9), (medal_x + 29, medal_y - 1),
+        ])
+        pygame.draw.polygon(surface, (255, 222, 130), [
+            (medal_x - 29, medal_y - 34), (medal_x + 29, medal_y - 34),
+            (medal_x + 22, medal_y - 4), (medal_x + 10, medal_y + 9),
+            (medal_x - 10, medal_y + 9), (medal_x - 22, medal_y - 4),
+        ])
+        pygame.draw.polygon(surface, (209, 137, 54), [
+            (medal_x - 17, medal_y + 10), (medal_x + 17, medal_y + 10),
+            (medal_x + 12, medal_y + 23), (medal_x - 12, medal_y + 23),
+        ])
+        pygame.draw.rect(surface, gold, (medal_x - 5, medal_y + 21, 10, 14), border_radius=2)
+        pygame.draw.rect(surface, (255, 222, 130), (medal_x - 20, medal_y + 34, 40, 8), border_radius=3)
+        pygame.draw.rect(surface, (209, 137, 54), (medal_x - 27, medal_y + 43, 54, 8), border_radius=3)
+        candy_y = medal_y - 14
+        pygame.draw.polygon(surface, (230, 93, 93), [
+            (medal_x - 17, candy_y - 7), (medal_x - 28, candy_y - 12),
+            (medal_x - 25, candy_y), (medal_x - 28, candy_y + 12),
+            (medal_x - 17, candy_y + 7),
+        ])
+        pygame.draw.polygon(surface, (230, 93, 93), [
+            (medal_x + 17, candy_y - 7), (medal_x + 28, candy_y - 12),
+            (medal_x + 25, candy_y), (medal_x + 28, candy_y + 12),
+            (medal_x + 17, candy_y + 7),
+        ])
+        pygame.draw.circle(surface, (255, 116, 120), (medal_x, candy_y), 18)
+        pygame.draw.line(surface, (255, 226, 190),
+                         (medal_x - 5, candy_y - 13), (medal_x + 5, candy_y + 13), 3)
+
+        star_points = []
+        for point in range(10):
+            angle = -math.pi / 2 + point * math.pi / 5
+            radius = 15 if point % 2 == 0 else 7
+            star_points.append((
+                medal_x + math.cos(angle) * radius,
+                medal_y - 52 + math.sin(angle) * radius,
+            ))
+        pygame.draw.polygon(surface, (255, 232, 153), star_points)
+
+        stats_x = 630
+        draw_text(surface, "HAUNTED HOUSES CLEARED", stats_x, 228,
+                  self.font_sm, (196, 183, 219), center=True)
+        draw_text(surface, f"{self.levels_cleared} / {len(SUBJECTS)}",
+                  stats_x, 263, self.font_lg, (255, 220, 105), center=True)
+        pygame.draw.line(surface, (119, 88, 125), (492, 291), (768, 291), 1)
+        draw_text(surface, "FINAL SCORE", stats_x, 318,
+                  self.font_sm, (196, 183, 219), center=True)
+        draw_text(surface, f"{self.score:,}", stats_x, 350,
+                  self.font_md, (255, 180, 95), center=True)
+
+        draw_text(surface, "Specto's candy stash is yours!", cx, 394,
+                  self.font_sm, GHOST_WHITE, center=True)
         self.btn_menu.draw(surface)
