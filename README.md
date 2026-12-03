@@ -4,6 +4,14 @@
 
 ---
 
+## Requirements
+
+> ⚠️ **Python version:** pygame 2.5.2 is only compatible with **Python 3.13 or lower**.
+> Python 3.14+ is not supported. Make sure you are running the correct version:
+> ```bash
+> python --version
+> ```
+
 ## How to run
 
 ### 1. Install dependencies
