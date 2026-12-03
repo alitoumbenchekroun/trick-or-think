@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Surface zero-size guard",
+      "description": "Flags any new pygame.Surface() or smoothscale() call that is not wrapped in max(1, ...) to prevent zero-dimension crashes.",
+      "trigger": "PostFileSave",
+      "matcher": "\\.py$",
+      "action": {
+        "type": "agent",
+        "prompt": "You just saved a Python file. Scan the file for any call to `pygame.Surface(`, `pygame.transform.smoothscale(`, or `pygame.transform.scale(` where the width or height argument could be zero (i.e. not guarded by max(1, ...)). If you find one, fix it by wrapping the dimension in max(1, ...). Only act if there is an actual unguarded call."
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Keep draw calls out of main.py",
+      "description": "Warns when pygame.draw.* calls appear directly in main.py, which should only call draw_* helpers from renderer.py.",
+      "trigger": "PostFileSave",
+      "matcher": "main\\.py$",
+      "action": {
+        "type": "agent",
+        "prompt": "You just saved main.py. Check whether any raw `pygame.draw.` calls were added directly in this file. main.py must only call draw_* helper functions from components/renderer.py — it must not call pygame.draw.rect, pygame.draw.circle, etc. directly. If you find any, move them into an appropriate helper in renderer.py and call that helper from main.py instead."
+      }
+    }
+  ]
+}

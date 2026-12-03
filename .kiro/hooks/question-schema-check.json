@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Question schema validation",
+      "description": "After questions.py is saved, verifies every question dict has the required keys and at least one accepted blank answer.",
+      "trigger": "PostFileSave",
+      "matcher": "components/questions\\.py$",
+      "action": {
+        "type": "agent",
+        "prompt": "You just saved components/questions.py. Validate every question dict in QUESTIONS: each must have 'type', 'text', 'template', and 'blanks' keys, and 'blanks' must be a non-empty list of non-empty lists. Also check that no question's 'text' field contains its own answer. Report any violations found. If all questions are valid, say so briefly and do nothing else."
+      },
+      "timeout": 30
+    }
+  ]
+}

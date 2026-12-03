@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Guard settings.py constants",
+      "description": "Reminds the agent not to redefine SCREEN_W, SCREEN_H, or colour constants outside settings.py.",
+      "trigger": "PostFileSave",
+      "matcher": "components/(?!settings).*\\.py$",
+      "action": {
+        "type": "agent",
+        "prompt": "You just saved a component file. Quickly check: did the saved file define SCREEN_W, SCREEN_H, WHITE, YELLOW, ORANGE, PURPLE, or any other constant that belongs in settings.py? If so, remove the redefinition and import from settings.py instead. Only act if there is an actual violation — do nothing otherwise."
+      }
+    }
+  ]
+}
