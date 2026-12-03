@@ -93,6 +93,22 @@ trick_or_think/
 
 ---
 
+## Credits — Sound Effects & Music
+
+Sound assets used in this project were sourced from free libraries.
+Thank you to the creators!
+
+| File | Used for | Source |
+|------|----------|--------|
+| `intro.mp3` | Main menu background music | [Uppbeat – Halloween SFX](https://uppbeat.io/sfx/category/occasion/halloween) |
+| `Entering_house.mp3` | House entry sound effect | [Pixabay – Halloween Sound Effects](https://pixabay.com/sound-effects/search/halloween/) |
+
+> All sounds are free for use under their respective platform licences
+> (Uppbeat Free Licence / Pixabay Content Licence).
+> Please refer to each platform for full licence terms.
+
+---
+
 ## Adding more questions
 Open `components/questions.py` and add entries to any subject's
 `"Beginner"`, `"Intermediate"`, or `"Advanced"` list following the same dict format:
